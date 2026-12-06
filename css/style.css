@@ -37,11 +37,17 @@ a { color: inherit; }
 }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .brand img { height: 26px; width: auto; }
-.nav { display: flex; gap: 28px; }
+.nav { display: flex; align-items: center; gap: 28px; }
 .nav a { color: #e9e6df; text-decoration: none; font-size: 14px; letter-spacing: .08em; }
 .nav a:hover { color: #fff; }
 .nav .nav-cta { border: 1px solid #e9e6df; padding: 6px 16px; border-radius: 2px; }
 .nav .nav-cta:hover { background: #fff; color: var(--ink); }
+.menu-btn {
+  display: none; width: 34px; height: 34px; margin-left: 10px; padding: 0; cursor: pointer;
+  flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  background: transparent; border: 1px solid rgba(255,255,255,.6); border-radius: 2px;
+}
+.menu-btn span { display: block; width: 16px; height: 1.5px; background: #fff; }
 
 /* ファーストビュー */
 .hero {
@@ -91,6 +97,16 @@ section { padding: 96px 0; }
   letter-spacing: .08em; line-height: 1.5; margin: 0;
 }
 .sec-head p { color: var(--ink-2); margin: 18px 0 0; max-width: 720px; }
+
+/* AI顧問の無料相談 */
+.consult {
+  margin-top: 56px; padding: 36px 40px; background: var(--ink); color: #f1eee7;
+  display: grid; grid-template-columns: 1fr auto; column-gap: 40px; align-items: center;
+}
+.consult .en { grid-column: 1; font-family: var(--serif); font-size: 12px; letter-spacing: .32em; color: #e0a9ae; }
+.consult h3 { grid-column: 1; font-family: var(--serif); font-size: 24px; letter-spacing: .06em; line-height: 1.5; margin: 6px 0 8px; }
+.consult p { grid-column: 1; margin: 0; font-size: 15px; color: #d8d4ca; }
+.consult .btn { grid-column: 2; grid-row: 1 / span 3; }
 
 /* 事業内容 */
 .services { background: var(--white); }
@@ -172,7 +188,19 @@ section { padding: 96px 0; }
 
 /* スマホ */
 @media (max-width: 860px) {
-  .nav { display: none; }
+  .nav {
+    display: none; position: absolute; top: 100%; left: 0; right: 0;
+    flex-direction: column; align-items: stretch; gap: 0;
+    padding: 6px 22px 22px; background: var(--ink);
+    border-bottom: 1px solid rgba(255,255,255,.08);
+  }
+  .nav.open { display: flex; }
+  .nav a { padding: 14px 4px; font-size: 15px; border-bottom: 1px solid rgba(255,255,255,.08); }
+  .nav .nav-cta { margin-top: 16px; padding: 12px 16px; text-align: center; border: 1px solid #e9e6df; }
+  .header-cta { display: inline-flex !important; margin-left: auto; }
+  .menu-btn { display: inline-flex; }
+  .consult { grid-template-columns: 1fr; padding: 30px 22px; }
+  .consult .btn { grid-column: 1; grid-row: auto; margin-top: 18px; }
   .cards { grid-template-columns: 1fr; }
   .examples .list { grid-template-columns: 1fr; }
   .examples .list .ex:nth-child(odd) { border-right: 0; padding-right: 8px; }

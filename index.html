@@ -15,14 +15,14 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/favicon.png" type="image/png">
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
-<link rel="stylesheet" href="css/style.css?v=4">
+<link rel="stylesheet" href="css/style.css?v=5">
 </head>
 <body>
 
 <header class="site-header">
   <div class="wrap">
     <a class="brand" href="#top" aria-label="株式会社ALL IN トップへ"><img src="img/logo-wht.png" alt="ALL IN Inc." width="832" height="200"></a>
-    <nav class="nav" aria-label="メニュー">
+    <nav class="nav" id="site-nav" aria-label="メニュー">
       <a href="#service">事業内容</a>
       <a href="#strength">強み</a>
       <a href="#flow">進め方</a>
@@ -30,6 +30,7 @@
       <a class="nav-cta" href="#contact">お問い合わせ</a>
     </nav>
     <a class="header-cta" href="#contact">お問い合わせ</a>
+    <button class="menu-btn" type="button" aria-controls="site-nav" aria-expanded="false" aria-label="メニューを開く"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -105,6 +106,12 @@
           </div>
         </article>
       </div>
+      <div class="consult">
+        <span class="en">FREE CONSULTATION</span>
+        <h3>AI顧問の無料相談（30分）</h3>
+        <p>御社の手作業をお聞きして、最初にAIに任せる仕事と、費用に見合うかを一緒に確かめます。相談だけでもかまいません。</p>
+        <a class="btn btn-red" href="#contact" data-pick="AI顧問の無料相談（30分）">無料相談を申し込む</a>
+      </div>
     </div>
   </section>
 
@@ -159,6 +166,7 @@
       <table class="table">
         <tr><th>会社名</th><td>株式会社ALL IN（ALL IN Inc.）</td></tr>
         <tr><th>代表者</th><td>代表取締役　佐々木　宏</td></tr>
+        <tr><th>所在地</th><td>〒111-0053<br>東京都台東区浅草橋1-25-1 第一NSビル4F</td></tr>
         <tr><th>設立</th><td>2018年7月</td></tr>
         <tr><th>事業内容</th><td>
           <ul>
@@ -189,6 +197,7 @@
           <label class="f">ご相談の種類<span class="req">必須</span>
             <select name="種類" required>
               <option value="">選んでください</option>
+              <option>AI顧問の無料相談（30分）</option>
               <option>AI導入・業務の自動化</option>
               <option>AIセミナー・IT研修</option>
               <option>Web制作・システム開発</option>
@@ -231,6 +240,30 @@
     <p>&copy; 2018-2026 ALL IN Inc.</p>
   </div>
 </footer>
+
+<script>
+(function () {
+  var btn = document.querySelector('.menu-btn');
+  var nav = document.getElementById('site-nav');
+  function setOpen(open) {
+    nav.classList.toggle('open', open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'メニューを閉じる' : 'メニューを開く');
+  }
+  if (btn && nav) {
+    btn.addEventListener('click', function () { setOpen(!nav.classList.contains('open')); });
+    nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') setOpen(false); });
+  }
+  // 「無料相談を申し込む」を押したら、ご相談の種類を先に選んでおく
+  var pick = document.querySelectorAll('[data-pick]');
+  for (var i = 0; i < pick.length; i++) {
+    pick[i].addEventListener('click', function () {
+      var sel = document.querySelector('select[name="種類"]');
+      if (sel) sel.value = this.getAttribute('data-pick');
+    });
+  }
+})();
+</script>
 
 </body>
 </html>
