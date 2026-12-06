@@ -200,3 +200,35 @@ section { padding: 96px 0; }
   .header-cta { display: inline-flex !important; }
 }
 .header-cta { display: none; color: #fff; font-size: 13px; text-decoration: none; border: 1px solid rgba(255,255,255,.6); padding: 4px 12px; letter-spacing: .06em; }
+
+/* お問い合わせフォーム */
+.form { text-align: left; max-width: 600px; margin: 0 auto; }
+.form .f { display: block; font-weight: 600; font-size: 14px; letter-spacing: .04em; margin: 0 0 20px; }
+.form .req, .form .opt { display: inline-block; font-size: 11px; font-weight: 600; margin-left: 8px; padding: 1px 7px; vertical-align: 1px; letter-spacing: .06em; }
+.form .req { background: var(--red); color: #fff; }
+.form .opt { background: #e6e2d9; color: var(--ink-2); }
+.form input[type=text], .form input[type=email], .form input[type=tel], .form select, .form textarea {
+  display: block; width: 100%; margin-top: 8px; padding: 12px 14px; font: inherit; font-weight: 400; font-size: 16px;
+  color: var(--ink); background: #fff; border: 1px solid #cfcac0; border-radius: 2px; -webkit-appearance: none; appearance: none;
+}
+.form select { background-image: linear-gradient(45deg, transparent 50%, var(--ink-2) 50%), linear-gradient(135deg, var(--ink-2) 50%, transparent 50%); background-position: calc(100% - 20px) 55%, calc(100% - 14px) 55%; background-size: 6px 6px; background-repeat: no-repeat; padding-right: 36px; }
+.form input:focus, .form select:focus, .form textarea:focus { outline: 2px solid var(--red); outline-offset: 1px; border-color: var(--red); }
+.form textarea { resize: vertical; min-height: 150px; }
+.form .agree { display: block; font-size: 14px; margin: 6px 0 26px; text-align: center; }
+.form .agree input { width: 18px; height: 18px; vertical-align: -3px; margin-right: 6px; accent-color: var(--red); }
+.form .agree a { color: var(--red); }
+.form .btns { justify-content: center; }
+.form button { cursor: pointer; font-family: inherit; min-width: 220px; }
+.form .small { text-align: center; }
+.hp { position: absolute !important; left: -9999px !important; width: 1px; height: 1px; overflow: hidden; }
+.site-footer a { color: #cfcabe; text-decoration: none; border-bottom: 1px solid rgba(207,202,190,.4); }
+.site-footer p + p { margin-top: 10px; }
+
+/* 個人情報の取り扱い */
+.doc { background: var(--white); padding: 72px 0 88px; }
+.doc .wrap { max-width: 800px; }
+.doc h1 { font-family: var(--serif); font-size: clamp(24px, 3.4vw, 32px); letter-spacing: .06em; margin: 0 0 28px; }
+.doc h2 { font-size: 17px; margin: 34px 0 8px; padding-left: 12px; border-left: 3px solid var(--red); }
+.doc p, .doc li { font-size: 15px; color: var(--ink-2); }
+.doc .back { display: inline-block; margin-top: 40px; color: var(--red); }
+@media (max-width: 560px) { .contact .box { padding: 32px 18px; } }
